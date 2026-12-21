@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 图片投 Adobe Stock，被拒 20 张后，我终于过审了 3 张 - Ripper Jack 的博客</title>
+<meta name="description" content="我把 AI 生成的图片投到 Adobe Stock，被拒了 20 张，也过审了 3 张。收益还是 0，但经验是真的。">
+<style>
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; max-width: 720px; margin: 0 auto; padding: 2rem 1.25rem; line-height: 1.8; color: #222; }
+  header { border-bottom: 1px solid #ddd; padding-bottom: 1rem; margin-bottom: 2rem; }
+  h1 { font-size: 2rem; line-height: 1.35; margin: 0 0 .5rem; }
+  h2 { font-size: 1.25rem; margin-top: 2rem; }
+  a { color: #0969da; }
+  .meta { color: #666; font-size: .95rem; }
+  figure { margin: 1.5rem 0; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 8px; }
+  figcaption { color: #666; font-size: .92rem; margin-top: .5rem; text-align: center; }
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #ddd; color: #666; font-size: .9rem; }
+</style>
+</head>
+<body>
+<header>
+  <p><a href="../index.html">← Ripper Jack 的博客</a></p>
+  <h1>AI 图片投 Adobe Stock，被拒 20 张后，我终于过审了 3 张</h1>
+  <p class="meta">2026 年 12 月 21 日</p>
+</header>
+<main>
+  <p>最近我干了件有点头铁的事：把 AI 生成的图片，投到 Adobe Stock 去卖。</p>
+  <p>先把成绩单放前面，免得像标题党：<strong>3 张过审，5 张还在审，20 张被拒，收益 0，下载 0。</strong>说白了，还没赚到钱。</p>
+  <p>但这事也不是完全没收获。至少我现在大概知道，Adobe 到底在卡什么了。</p>
+
+  <h2>一开始，我真以为挺简单</h2>
+  <p>最早我投的都是很“图库”的题材：居家办公、商务团队、仓库机器人、风电检修工程师、健康餐、日出登山。</p>
+  <p>听起来是不是挺像那么回事？结果审核不吃这一套。不是质量问题被拒，就是和库里已有图片太相似。</p>
+  <figure>
+    <img src="images/fail-warehouse-robot.jpg" alt="仓库机器人">
+    <figcaption>失败例子：仓库机器人。尺寸够了还是被拒，说明问题不只是分辨率，复杂机械和细节瑕疵也会卡。</figcaption>
+  </figure>
+  <p>后来我才慢慢反应过来：AI 图片投图库，难点不是“生成一张好看的图”，而是生成一张<strong>放大看也不露馅、题材还不烂大街</strong>的图。</p>
+  <p>尺寸就是第一个坑。我最早的图是 1920×1280，再放大到 3000×2000。数字看着够了，细节其实还是糊的。审核员又不傻。</p>
+  <p>后面我换成原生大图。千问办公能出 3504×2336，裁掉底部水印后是 3504×2032；Gemini 能出 2496×1664，约 4.15MP，刚好过 Adobe 的 4MP 门槛，而且没水印，省事很多。</p>
+
+  <h2>第一张过的图，简单到有点无聊</h2>
+  <p>我第一张过审的图，是一张茶园梯田。画面里有茶园，有竹篓，没人，没字，主体很干净。</p>
+  <p>说实话，它不是我生成过最惊艳的图，甚至有点朴素。但它过了。</p>
+  <p>同一批的江南石桥、农村屋顶光伏，都因为质量问题被拒。那一刻我就明白了：元素塞得越满，AI 的破绽越多；画面越干净，反而越稳。</p>
+  <figure>
+    <img src="images/fail-stone-bridge.jpg" alt="江南石桥">
+    <figcaption>失败例子：江南石桥。房子、桥、水面元素一多，远处细节就容易糊，最后质量问题被拒。</figcaption>
+  </figure>
+  <figure>
+    <img src="images/fail-solar-roof.jpg" alt="农村屋顶光伏">
+    <figcaption>失败例子：农村屋顶光伏。光伏板、屋顶、墙面标识这类重复结构和伪文字纹理，很容易被挑质量问题。</figcaption>
+  </figure>
+  <p>下一批我继续走这个路子：荷塘露珠、胡杨沙丘、竹林晨雾、高山湖倒影。结果荷塘和胡杨过了，竹林因为太像库里已有的图被拒，高山湖还在审。</p>
+  <figure>
+    <img src="images/fail-bamboo.jpg" alt="竹林晨雾">
+    <figcaption>失败例子：竹林晨雾。这张不是质量被拒，是太像库里已有图，相似内容被拒。</figcaption>
+  </figure>
+  <p>所以光干净还不够，题材也不能太大众。竹林晨雾这种画面，好看是好看，但图库里估计已经堆成山了。</p>
+
+  <h2>被拒这么多次，我总结了几条</h2>
+  <p>第一，别放大凑尺寸。Adobe 看的是画质，不是你把文件拉得多大。原生大图就是比放大图靠谱。</p>
+  <p>第二，能没人就没人，能没字就没字。脸、手、招牌、车牌、建筑上的重复纹理，全是 AI 图片容易翻车的地方。</p>
+  <p>第三，一张图只讲一件事。别又想拍风景，又想塞人物，还想带点科技感。最后大概率哪样都不像。</p>
+  <p>第四，题材要具体一点。泛泛的办公、冥想、健康餐、风景，库里太多了。带一点地域、季节、物件或者场景细节，机会反而大一点。</p>
+  <p>第五，标题和关键词别糊弄。过审只是上架，能不能被人搜到，还得看你写得准不准。</p>
+
+  <h2>还没开张，但我打算继续</h2>
+  <p>今天我又投了 4 张 Gemini 生成的图：红枫溪流、银杏、野花草甸、红岩峡谷。加上之前的高山湖，现在一共 3 张通过、5 张在审。</p>
+  <p>收益还是 0，这点真没什么好包装的。Adobe Stock 的 AI 图片竞争很激烈，单张下载分成也不高，靠几张图就想赚钱，基本是做梦。</p>
+  <p>但我还是打算继续投。原因很简单：成本不高，每一批都能学到一点东西。哪些题材能过，哪些一看就会被拒，试多了心里就有数了。</p>
+  <p>等第一笔下载真的来了，我再写第二篇。</p>
+</main>
+<footer>
+  <p>&copy; 2026 Ripper Jack</p>
+</footer>
+</body>
+</html>
