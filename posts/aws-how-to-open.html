@@ -1,33 +1,33 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>AWS怎么开？新手照抄版 - Ripper Jack 的博客</title><style>body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:720px;margin:0 auto;padding:2rem 1.25rem;line-height:1.85;color:#222}h1{font-size:1.9rem;line-height:1.35}h2{font-size:1.3rem;margin-top:2.2rem}a{color:#0969da}.date{color:#666}img{width:100%;height:auto;border-radius:12px;margin:1rem 0}figure{margin:0}figcaption{color:#666;font-size:.9rem;text-align:center}footer{margin-top:3rem;padding-top:1rem;border-top:1px solid #ddd;color:#666;font-size:.9rem}code{background:#f3f3f3;padding:.1rem .3rem;border-radius:4px}</style></head><body><p><a href="../index.html">← 回首页</a></p><h1>AWS怎么开？新手照抄版</h1><p class="date">2026-12-21</p>
 <p>这篇只做一件事：照着点，开出你的第一台 AWS EC2。顺序很重要——<strong>先开账号，再防扣费，再拿额度，最后才开机。</strong>千万别一上来就启动实例，那是新手最容易踩的坑。</p>
-<figure><img src="images/aws-card-01-cover.jpg" alt="AWS 怎么开？新手照抄版"><figcaption>AWS 怎么开？新手照抄版</figcaption></figure>
+<figure><img src="images/aws-hero.webp" alt="AWS 怎么开？新手照抄版"><figcaption>AWS 怎么开？新手照抄版</figcaption></figure>
 <h2>1. 注册账号</h2>
 <p>打开 aws.amazon.com，点“创建 AWS 账户”。填 root 邮箱和账户名称，收验证码，设密码；再填手机号，绑银行卡验证。支持计划选 Basic，别误开付费支持；账号计划没想清楚之前，不要升级付费。</p>
 <p>root 邮箱一定要记清。我就踩过登录邮箱记混、进不去账单页的坑，找回来花了不少时间。</p>
-<figure><img src="images/aws-card-02-register.jpg" alt="第一步：注册账号"><figcaption>第一步：注册账号</figcaption></figure>
+
 <h2>2. 先防扣费，再开机</h2>
 <p>登录后先选地区，给 root 账号开 MFA。然后进 Billing 做三件事：Budgets 设 $1 / $5 两档提醒，打开 Free Tier 用量提醒，去 Credits 页面看余额和过期日。</p>
 <p>要提醒一句：预算提醒不会自动停机，它只是提前告诉你。真正的防扣费，靠的是你用完就删。</p>
-<figure><img src="images/aws-card-03-billing.jpg" alt="第二步：先设提醒，防扣费"><figcaption>第二步：先设提醒，防扣费</figcaption></figure>
+
 <h2>3. 做新手任务，拿 credits</h2>
 <p>AWS 新账号有一组新手活动，做完给 credits，比如 DynamoDB、Lambda、Bedrock、Aurora 等。我的经验是：任务做完立刻删掉刚建的资源，再去 Credits 页面核对到账。我当时确认到账约 $200，但没确认到账的，就别当自己已经有了。</p>
-<figure><img src="images/aws-card-04-credits.jpg" alt="第三步：做任务拿 credits"><figcaption>第三步：做任务拿 credits</figcaption></figure>
+
 <h2>4. 分清免费档和 credits</h2>
 <p>这是最容易混的地方。免费档是免费用量，credits 是账单抵扣金：先用免费档，超出部分扣 credits，credits 用完才扣银行卡。credits 不能提现，也不能买永久资源；免费档超额一样收费。</p>
 <p>还有期限问题：免费账号计划到期不升级，账号会关闭。所以 AWS 适合临时测试和小项目，不适合当永久免费服务器。</p>
-<figure><img src="images/aws-card-05-faq.jpg" alt="免费档和 credits 不是一回事"><figcaption>免费档和 credits 不是一回事</figcaption></figure>
+
 <h2>5. 开 EC2</h2>
 <p>顶部搜索 EC2，点“启动实例”。名称随便填，比如 test-01；系统选 Ubuntu LTS；规格选 micro，先看清每小时价格再确认。密钥对选“新建”，下载的 .pem 文件保存好，丢了就连不上。</p>
 <p>安全组里 SSH 22 端口只选“我的 IP”，不要全网开放。硬盘 8–20GB gp3 对测试足够了。</p>
-<figure><img src="images/aws-card-06-ec2.jpg" alt="第五步：开 EC2"><figcaption>第五步：开 EC2</figcaption></figure>
+
 <h2>6. 连接服务器</h2>
 <p>等实例状态变成 Running，复制公网 IPv4。Mac 上先执行 <code>chmod 400 密钥.pem</code>，再执行 <code>ssh -i 密钥.pem ubuntu@公网IP</code>。能进命令行，就说明开成功了。</p>
-<figure><img src="images/aws-card-07-connect.jpg" alt="第六步：SSH 连接"><figcaption>第六步：SSH 连接</figcaption></figure>
+
 <h2>7. 想长期免费，换个思路</h2>
 <p>想一直免费，就别长期开 EC2。优先用 Lambda、DynamoDB 这类有长期免费额度的服务，EC2 只临时测试、用完就删，每月看一眼 Free Tier 用量。真要一台长期服务器，还是去看 Oracle 或 Google 的免费档。</p>
-<figure><img src="images/aws-card-08-always-free.jpg" alt="长期免费靠 Always Free 服务"><figcaption>长期免费靠 Always Free 服务</figcaption></figure>
+
 <h2>8. 用完清理，别留尾巴</h2>
 <p>最后一步最重要：终止实例，删掉 EBS 卷和快照，释放弹性 IP，第二天再复查一遍 Billing。很多人的 AWS 账单不是用出来的，是忘删资源拖出来的。</p>
-<figure><img src="images/aws-card-09-cleanup.jpg" alt="用完清理，停掉后续账单"><figcaption>用完清理，停掉后续账单</figcaption></figure>
-<p>小红书图文版：<a href="https://www.xiaohongshu.com/explore/6b291883000000000902cc79">AWS怎么开？新手照抄版</a></p>
+<figure><img src="images/aws-cleanup.webp" alt="用完清理，停掉后续账单"><figcaption>用完清理，停掉后续账单</figcaption></figure>
+
 <footer><p>&copy; 2026 Ripper Jack</p></footer></body></html>
