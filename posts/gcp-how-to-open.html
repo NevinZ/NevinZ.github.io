@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>GCP怎么开？新手照抄版 - Ripper Jack 的博客</title><link rel="icon" type="image/png" sizes="256x256" href="../favicon.png?v=3"><link rel="shortcut icon" href="../favicon.ico?v=3"><link rel="icon" type="image/svg+xml" href="../favicon.svg?v=3"><meta name="description" content="新手照抄版：分清 $300 试用金和长期免费档，注册绑卡、先防扣费、开 e2-micro、浏览器 SSH 连接，以及回中国大陆流量收费这个坑。"><meta property="og:description" content="新手照抄版：分清 $300 试用金和长期免费档，注册绑卡、先防扣费、开 e2-micro、浏览器 SSH 连接，以及回中国大陆流量收费这个坑。"><style>body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:720px;margin:0 auto;padding:2rem 1.25rem;line-height:1.85;color:#222}h1{font-size:1.9rem;line-height:1.35}h2{font-size:1.3rem;margin-top:2.2rem}a{color:#0969da}.date{color:#666}img{width:100%;height:auto;border-radius:12px;margin:1rem 0}figure{margin:0}figcaption{color:#666;font-size:.9rem;text-align:center}footer{margin-top:3rem;padding-top:1rem;border-top:1px solid #ddd;color:#666;font-size:.9rem}code{background:#f3f3f3;padding:.1rem .3rem;border-radius:4px}</style></head><body><p><a href="../index.html">← 回首页</a></p><h1>GCP怎么开？新手照抄版</h1><p class="date">2026-12-22</p>
+<p>这篇只做一件事：照着点，开出 Google Cloud 的第一台免费小机器。顺序还是那句老话——<strong>先分清免费规则，再注册绑卡，先防扣费，最后才开机。</strong>GCP 最容易让人误会的地方，是它同时有两份“免费”，混在一起看，后面全是坑。</p>
+<figure><img src="images/gcp-hero.webp" alt="GCP 怎么开？新手照抄版"><figcaption>GCP 怎么开？新手照抄版</figcaption></figure>
+
+<h2>1. 先分清两份免费</h2>
+<p>第一份是新用户 <strong>$300 试用金，90 天内用完</strong>。它本质是账单抵扣金：你在试用期内用了什么服务，先从这 $300 里扣，试用期内不会直接扣银行卡。</p>
+<p>第二份是<strong>长期免费档</strong>：每月 1 台 e2-micro 小机器，加上配套的免费额度。这一份没有 90 天期限，但限制卡得很死——地区、规格、硬盘、流量，任何一项选错，就不在免费范围里了。</p>
+<p>记住区别：试用金是“钱”，免费档是“每月免费用量”。$300 用完或 90 天到期，不等于机器立刻收费；真正决定长期花不花钱的，是你开的那台机器在不在免费档里。</p>
+
+<h2>2. 注册账号，绑卡是硬门槛</h2>
+<p>打开 cloud.google.com/free，点“免费开始使用”，用 Google 账号登录。填国家/地区、账号类型，然后绑一张银行卡验证身份。</p>
+<p>绑卡时可能出现一笔 <strong>$0–$1 的临时预授权</strong>，那不是真扣款，过几天会自己消失。但没有这一步就过不去——GCP 不支持“先不绑卡、纯免费注册”。没卡的话，这条路直接放弃，别在网上找绕过办法，账号风险不值得。</p>
+
+<h2>3. 先防扣费，再开机</h2>
+<p>进控制台后别急着开机器，先去 Billing 看两件事：$300 试用金的余额和到期日。再设一个 <strong>$1 预算提醒</strong>，超了会发邮件告诉你。</p>
+<p>提醒一句：预算提醒不会自动停机，它只是提前通知。试用期内不会扣卡；到期不升级，试用账号和上面的资源会被停掉，不会自动转成付费偷偷扣钱。这一点 GCP 比很多平台厚道。</p>
+
+<h2>4. 开免费机器：地区和规格都不能选错</h2>
+<p>顶部搜索 Compute Engine，点“创建实例”。免费档只认美国三个地区：<code>us-west1</code>（俄勒冈）、<code>us-central1</code>（爱荷华）、<code>us-east1</code>（南卡）。规格选 <strong>e2-micro</strong>，系统选 Ubuntu，硬盘选标准永久磁盘、别超过 30GB。</p>
+<p>这台机器只有 1 核 1GB，跑小项目、挂个小服务、练手学习够用，别指望它干重活。选了其他地区或更大的规格，试用金能顶一阵，顶完就开始扣卡了。</p>
+
+<h2>5. 连接服务器：浏览器里直接 SSH</h2>
+<p>等实例状态变成 Running，点旁边的 SSH 按钮，浏览器里直接进命令行，不用自己配密钥。能敲命令，就说明开成功了。这是 GCP 对新手最友好的地方，省掉了 AWS 那套密钥文件管理。</p>
+
+<h2>6. 最大的坑：回中国大陆的流量不免费</h2>
+<p>很多人以为“每月 1GB 出站流量免费”，就觉得够用了。这里有个关键细节：<strong>免费档那 1GB 不含中国大陆和澳大利亚</strong>。入站流量免费，但出站回中国大陆，从第一字节起按约 <strong>$0.23/GiB</strong> 收费。</p>
+<figure><img src="images/gcp-traffic.webp" alt="出站流量回中国大陆要收费"><figcaption>机器在美国，流量回中国大陆要收费</figcaption></figure>
+<p>算笔账就清楚了：一个月回大陆 50GB，就是 $11.5 左右。所以 GCP 免费机<strong>不适合当主力机场</strong>——地区太远延迟高不说，你下载的每一 GB 都在付费。轻量备用、临时查资料可以，主力还是选流量规则更友好的方案。</p>
+<p>另外几个附加项也不在免费档里：快照、静态 IP、VM Manager，开了就收费；公网 IPv4 本身也按小时计费。创建实例时看到这些选项，默认关着就别手贱打开。</p>
+
+<h2>7. 试用结束怎么办</h2>
+<p>90 天到期前想留住机器，就点“升级”转成付费账号：剩余试用金还能继续用，免费档也还在，只有超额部分才扣卡。不升级的话资源会被停，重要数据记得提前备份，别等停机了才想起来。</p>
+
+<h2>结论</h2>
+<p>GCP 适合学习、小项目和备用机：注册流程顺、浏览器 SSH 省事、试用期不扣卡。但它不适合当主力服务器跑大流量，更不适合当机场——回中国大陆的流量费会把“免费”两个字吃掉。开之前把这笔账算清楚，再决定要不要绑卡。</p>
+
+<footer><p>&copy; 2026 Ripper Jack</p></footer></body></html>
