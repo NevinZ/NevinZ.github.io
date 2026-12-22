@@ -1,8 +1,20 @@
-<!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>免费服务器，别乱开！ - Ripper Jack 的博客</title>
-<style>body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:720px;margin:0 auto;padding:2rem 1.25rem;line-height:1.8;color:#222}h1{font-size:1.9rem;line-height:1.35}h2{font-size:1.25rem;margin-top:2rem}a{color:#0969da}.date{color:#666}footer{margin-top:3rem;padding-top:1rem;border-top:1px solid #ddd;color:#666;font-size:.9rem}</style></head>
-<body><p><a href="../index.html">← 回首页</a></p><h1>免费服务器，别乱开！</h1><p class="date">2026-12-21</p>
-<p>最近折腾了一圈免费服务器，Oracle、Google Cloud、Altare、AWS 都试了。</p><p>先说结论：免费服务器不是不能用，是不能当主力。</p><p>Oracle 配置最香，Always Free ARM 听着很美，但热门地区经常没容量。我东京一直没开出来，换账号还有风控风险。能开到是运气，别把计划全押它身上。</p><p>Google Cloud 的 e2-micro 能开，但只有 1G 内存。更要注意的是，机器免费不代表所有项目都免费，出站流量、快照这类小项也要盯账单。我的建议是先设预算提醒，再开机。</p><p>Altare 更像沙盒，能跑东西，但会停，权限也受限。AWS 的 credits 也不是现金，要做任务才给，只能抵账单。</p><p>所以我的结论很简单：<br>学习、测试、临时项目，可以用免费服务器。<br>长期稳定、重要数据，别只靠它。</p><p>免费的代价，通常是时间。</p><p>你用过哪家免费服务器？踩过什么坑？</p>
-<p>原文首发小红书：<a href="https://www.xiaohongshu.com/explore/6b28cce700000000150257cd">https://www.xiaohongshu.com/explore/6b28cce700000000150257cd</a></p>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>免费服务器，别乱开！ - Ripper Jack 的博客</title><style>body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:720px;margin:0 auto;padding:2rem 1.25rem;line-height:1.85;color:#222}h1{font-size:1.9rem;line-height:1.35}h2{font-size:1.3rem;margin-top:2.2rem}a{color:#0969da}.date{color:#666}img{width:100%;height:auto;border-radius:12px;margin:1rem 0}figure{margin:0}figcaption{color:#666;font-size:.9rem;text-align:center}footer{margin-top:3rem;padding-top:1rem;border-top:1px solid #ddd;color:#666;font-size:.9rem}code{background:#f3f3f3;padding:.1rem .3rem;border-radius:4px}</style></head><body><p><a href="../index.html">← 回首页</a></p><h1>免费服务器，别乱开！</h1><p class="date">2026-12-21</p>
+<p>最近我把市面上能白嫖的服务器挨个试了一圈：Oracle、Google Cloud、Altare、AWS。先说结论，免得你看完才发现被标题骗了：<strong>免费服务器不是不能用，是不能当主力。</strong>学习、测试、临时跑个小项目完全可以；长期稳定、放重要数据，就别只靠它。</p>
+<figure><img src="images/free-card-01-cover.jpg" alt="免费服务器，别乱开"><figcaption>免费服务器，别乱开</figcaption></figure>
+<h2>Oracle：配置最香，容量最难抢</h2>
+<p>Oracle 的 Always Free 是这几家里配置最夸张的，ARM 实例听着就很美。但问题也最直接：热门地区经常没容量。我主区域在东京，试了很久一直开不出来，页面只会冷冰冰地告诉你没有主机容量。</p>
+<p>更麻烦的是，主区域注册时选定就改不了。想换区只能新注册账号，而 Oracle 对重复免费账号的风控很严，搞不好新号直接被拦。所以我的态度是：能开到是运气，开不到也别把整个计划押在它身上，更别为了抢机器去批量注册。</p>
+<figure><img src="images/free-card-02-oracle.jpg" alt="Oracle：香，但抢不到"><figcaption>Oracle：香，但抢不到</figcaption></figure>
+<h2>Google Cloud：能开，但账单要盯紧</h2>
+<p>Google Cloud 的 e2-micro 是真能开出来的，这点比 Oracle 强。但它只有 1GB 内存，跑个轻量服务还行，稍微重一点就喘。</p>
+<p>真正的坑在账单：机器免费，不代表所有项目都免费。出站流量回中国大陆不含在免费额度里，从第一字节起按约 $0.23/GiB 收费；快照、静态 IP、VM Manager 这些附加项也都不在免费档里。我的顺序是先设预算提醒，再开机，宁可多一步，也别月底被账单教育。</p>
+<figure><img src="images/free-card-03-google.jpg" alt="Google Cloud：机器免费，流量不免费"><figcaption>Google Cloud：机器免费，流量不免费</figcaption></figure>
+<h2>Altare 和 AWS：一个像沙盒，一个是抵扣金</h2>
+<p>Altare 更像一个沙盒：能跑东西，但会停，权限也受限，适合临时验证想法，不适合托付长期服务。AWS 则完全是另一套逻辑——它的 credits 不是现金，做新手任务才给，只能抵账单，而且免费计划有期限，到期不升级账号就关。</p>
+<figure><img src="images/free-card-04-altare-aws.jpg" alt="Altare 与 AWS：各有各的限制"><figcaption>Altare 与 AWS：各有各的限制</figcaption></figure>
+<h2>我的结论</h2>
+<p>免费服务器的正确用法，是把它当试验场：学 Linux、测部署、跑临时项目、验证一个想法值不值得花钱。等项目真的要长期跑，再认真选一台付费机器，或者把免费机只当备用。</p>
+<p>免费的代价，通常是时间。你省下的钱，最后都花在抢容量、盯账单、处理停机上了。想清楚这一点，再开也不迟。</p>
+<figure><img src="images/free-card-05-conclusion.jpg" alt="结论：能用，别当主力"><figcaption>结论：能用，别当主力</figcaption></figure>
+<p>小红书图文版：<a href="https://www.xiaohongshu.com/explore/6b28cce700000000150257cd">免费服务器，别乱开！</a></p>
 <footer><p>&copy; 2026 Ripper Jack</p></footer></body></html>
