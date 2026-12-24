@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>免费服务器我用了一个月，机器没了，数据也没了：Altare到底值不值得开？ - Ripper Jack 的博客</title>
+<link rel="icon" type="image/png" sizes="256x256" href="../favicon.png?v=3"><link rel="shortcut icon" href="../favicon.ico?v=3"><link rel="icon" type="image/svg+xml" href="../favicon.svg?v=3">
+<meta name="description" content="Altare 免费服务器用了一个多月：不绑卡、真免费，但第一台机器直接消失，数据全没。免费额度、怎么开、bolts 怎么领，一次说清。">
+<style>
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:720px;margin:0 auto;padding:2rem 1.25rem;line-height:1.85;color:#222}
+h1{font-size:1.9rem;line-height:1.35}
+h2{font-size:1.3rem;margin-top:2.2rem}
+a{color:#0969da}.date{color:#666}
+img{width:100%;height:auto;border-radius:12px;margin:1rem 0}
+figure{margin:0}figcaption{color:#666;font-size:.9rem;text-align:center}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid #ddd;color:#666;font-size:.9rem}
+code{background:#f3f3f3;padding:.1rem .3rem;border-radius:4px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:.5rem;text-align:left}
+</style>
+</head>
+<body>
+<p><a href="../index.html">← 回首页</a></p>
+<h1>免费服务器我用了一个月，机器没了，数据也没了：Altare到底值不值得开？</h1>
+<p class="date">2026-12-24</p>
+<p>先说结论：Altare 能开，不要钱，不绑卡。我 11 月 23 号注册，用了一个多月，没花一分钱。<strong>但第一台机器某天打开控制台，直接消失了，数据全没。</strong>这篇就把这一个多月的真实情况说清楚：它是什么、免费到底给多少、怎么开、bolts 怎么领，以及最重要的一条——为什么一定要备份。</p>
+<figure><img src="images/free-card-04-altare-aws.jpg" alt="Altare 免费服务器"><figcaption>Altare：真免费，也真不稳定</figcaption></figure>
+<h2>1. Altare 是什么？</h2>
+<p>Altare 是一个免费托管平台，本质是沙盒共享内核，不是完整的虚拟机。它给你端口映射和 HTTPS 域名，小服务能对外提供访问；但像 WireGuard 这种需要动内核的东西，装不了。</p>
+<p>所以先把定位摆正：<strong>适合小服务、练手、跑个轻量后端；不适合当生产环境，更不适合放唯一一份数据。</strong></p>
+<h2>2. 免费到底给多少？</h2>
+<table>
+<tr><th>项目</th><th>免费额度</th></tr>
+<tr><td>实例</td><td>1 台（12 月 8 号从 4 台砍到 1 台）</td></tr>
+<tr><td>内存</td><td>内存池 5GiB</td></tr>
+<tr><td>CPU</td><td>125%</td></tr>
+<tr><td>磁盘</td><td>15GiB</td></tr>
+<tr><td>地区</td><td>洛杉矶等地区</td></tr>
+<tr><td>绑卡</td><td>不绑卡</td></tr>
+</table>
+<p>额度看着不小，但两个坑必须提前知道：</p>
+<p><strong>第一，额度会砍。</strong>实例数说从 4 台砍到 1 台就砍了，免费政策从来不是承诺，今天的额度不代表下个月还有。</p>
+<p><strong>第二，机器会消失。</strong>这不是吓唬人，是我亲身经历：第一台机器某天打开控制台就没了，里面的数据全没，找不回来。所以用 Altare 的第一条铁律就是：<strong>一定要备份，重要数据别只放这一份。</strong></p>
+<figure><img src="images/fail-warehouse.jpg" alt="机器消失，数据全没"><figcaption>机器没了，数据也没了——备份不是可选项</figcaption></figure>
+<h2>3. 怎么开？</h2>
+<p>流程不复杂：邮箱注册账号，创建 Ubuntu 实例，地区选洛杉矶，规格选 1 核 2GiB。创建好之后，把端口和域名记下来，用 SSH 连上去验证能登录、能跑服务。</p>
+<p>开好之后别急着往上搬东西，<strong>先把备份想好</strong>：数据定期同步到别处，配置和脚本自己留一份。机器哪天消失了，你能快速重建，而不是从零开始。</p>
+<p>付费的 Plus 是 $7.99/月，我的看法是没必要——都奔着免费来的，这个价位不如看看别家。另外提醒一句：<strong>一人一号，别多开</strong>，多开被封了更亏。</p>
+<figure><img src="images/free-card-01-cover.jpg" alt="免费服务器怎么开"><figcaption>邮箱注册就能开，不绑卡</figcaption></figure>
+<h2>4. bolts 怎么领？</h2>
+<p>Altare 有个 bolts 积分，可以换资源。领法是每日签到：<strong>北京时间早上 8 点</strong>签到，连续签到的 streak 有加成，一天能领 13-14 个。注意，<strong>禁止用脚本自动签到</strong>，别为了几个积分把号搭进去。</p>
+<p>攒到 508 个 bolts，可以买 1GiB 内存。按一天 13-14 个算，大概要攒一个多月。算是给长期用户的一点甜头，顺手签就行，别当任务刷。</p>
+<h2>5. 总结</h2>
+<p>一句话：<strong>免费真免费，不稳定真不稳定，数据一定要备份。</strong></p>
+<p>值不值得开？如果你是想练手、跑个小服务、零成本试试，值得开，反正不绑卡、不用花钱。但如果你指望它稳稳当当当主力服务器，或者把重要数据只放上面，那趁早别——机器消失那天，你会和我一样傻眼。</p>
+<p>下一篇讲我具体在上面搭了什么。最后问一句：你们开免费服务器都干什么？机器消失过吗？</p>
+<figure><img src="images/free-card-05-conclusion.jpg" alt="结论：免费真免费，不稳定真不稳定"><figcaption>免费真免费，不稳定真不稳定</figcaption></figure>
+<footer><p>&copy; 2026 Ripper Jack</p></footer>
+</body>
+</html>
