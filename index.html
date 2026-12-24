@@ -11,7 +11,7 @@
 :root{--ink:#1c2430;--muted:#68707d;--line:#e6e8ec;--accent:#b96a00;--bg:#fff;--card:#fbfbfc}
 *{box-sizing:border-box}
 body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:760px;margin:0 auto;padding:3rem 1.25rem 2rem;line-height:1.8;color:var(--ink);background:var(--bg)}
-header{display:flex;gap:1rem;align-items:center;padding-bottom:1.6rem;border-bottom:1px solid var(--line)}
+header{display:flex;gap:1rem;align-items:center;padding-bottom:1.6rem;border-bottom:1.6rem;border-bottom:1px solid var(--line)}
 header img{width:56px;height:56px;border-radius:14px}
 h1{font-size:1.9rem;margin:0;line-height:1.25}
 .tagline{color:var(--muted);margin:.25rem 0 0}
@@ -33,60 +33,68 @@ footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);color:v
 </head>
 <body>
 <header>
-  <img src="favicon.png?v=3" alt="Ripper Jack">
-  <div>
-    <h1>Ripper Jack 的博客</h1>
-    <p class="tagline">记录生活、技术与思考。免费服务器、云服务和 AI 工具，都是我亲自踩过的坑。</p>
-  </div>
+<img src="favicon.png?v=3" alt="Ripper Jack">
+<div>
+<h1>Ripper Jack 的博客</h1>
+<p class="tagline">记录生活、技术与思考。免费服务器、云服务和 AI 工具，都是我亲自踩过的坑。</p>
+</div>
 </header>
 <main>
-  <section>
-    <h2>文章</h2>
-    <a class="post" href="posts/oracle-arm.html">
-      <img src="posts/images/oracle-hero.jpg" alt="Oracle 免费服务器">
-      <div>
-        <span class="date">2026-12-24</span>
-        <h3>Oracle 免费服务器，ARM 抢不到就别等了</h3>
-        <p>永久免费10TB流量，但ARM抢不到、额度已减半，先开AMD跑起来</p>
-      </div>
-    </a>
-    <a class="post" href="posts/gcp-how-to-open.html">
-      <img src="posts/images/gcp-hero.webp" alt="GCP 怎么开">
-      <div>
-        <span class="date">2026-12-22</span>
-        <h3>GCP怎么开？新手照抄版</h3>
-        <p>分清 $300 试用金和长期免费档：注册绑卡、先防扣费、开 e2-micro，还有回中国大陆流量收费这个坑。</p>
-      </div>
-    </a>
-    <a class="post" href="posts/aws-how-to-open.html">
-      <img src="posts/images/aws-hero.webp" alt="AWS 怎么开">
-      <div>
-        <span class="date">2026-12-21</span>
-        <h3>AWS怎么开？新手照抄版</h3>
-        <p>照着点，开出第一台 EC2：注册、先防扣费、做任务拿 credits、开机、连接、用完清理。</p>
-      </div>
-    </a>
-    <a class="post" href="posts/free-server-pitfalls.html">
-      <img src="posts/images/free-hero.webp" alt="免费服务器">
-      <div>
-        <span class="date">2026-12-21</span>
-        <h3>免费服务器，别乱开！</h3>
-        <p>Oracle、Google Cloud、Altare、AWS 都试了一圈。结论：免费服务器能用，但别当主力。</p>
-      </div>
-    </a>
-    <a class="post" href="posts/ai-images-adobe-stock.html">
-      <img src="posts/images/fail-bamboo.jpg" alt="Adobe Stock">
-      <div>
-        <span class="date">2026-12-21</span>
-        <h3>AI 图片投 Adobe Stock，被拒 20 张后，我终于过审了 3 张</h3>
-        <p>从连续被拒到终于过审：选图、尺寸、水印和审核经验，一次说清。</p>
-      </div>
-    </a>
-  </section>
-  <section>
-    <h2>关于我</h2>
-    <p class="about">你好，我是 Ripper Jack。这里分享我的文章、想法和日常记录，主要是折腾免费云服务、AI 工具和各种副业实验的真实过程——成功的不藏，踩坑的也不删。</p>
-  </section>
+<section>
+<h2>文章</h2>
+<a class="post" href="posts/altare-part1.html">
+<img src="posts/images/free-card-04-altare-aws.jpg" alt="Altare 免费服务器">
+<div>
+<span class="date">2026-12-24</span>
+<h3>免费服务器我用了一个月，机器没了，数据也没了：Altare到底值不值得开？</h3>
+<p>不绑卡真免费，但机器会消失、数据全没：用了一个多月的真实记录。</p>
+</div>
+</a>
+<a class="post" href="posts/oracle-arm.html">
+<img src="posts/images/oracle-hero.jpg" alt="Oracle 免费服务器">
+<div>
+<span class="date">2026-12-24</span>
+<h3>Oracle 免费服务器，ARM 抢不到就别等了</h3>
+<p>永久免费10TB流量，但ARM抢不到、额度已减半，先开AMD跑起来</p>
+</div>
+</a>
+<a class="post" href="posts/gcp-how-to-open.html">
+<img src="posts/images/gcp-hero.webp" alt="GCP 怎么开">
+<div>
+<span class="date">2026-12-22</span>
+<h3>GCP怎么开？新手照抄版</h3>
+<p>分清 $300 试用金和长期免费档：注册绑卡、先防扣费、开 e2-micro，还有回中国大陆流量收费这个坑。</p>
+</div>
+</a>
+<a class="post" href="posts/aws-how-to-open.html">
+<img src="posts/images/aws-hero.webp" alt="AWS 怎么开">
+<div>
+<span class="date">2026-12-21</span>
+<h3>AWS怎么开？新手照抄版</h3>
+<p>照着点，开出第一台 EC2：注册、先防扣费、做任务拿 credits、开机、连接、用完清理。</p>
+</div>
+</a>
+<a class="post" href="posts/free-server-pitfalls.html">
+<img src="posts/images/free-hero.webp" alt="免费服务器">
+<div>
+<span class="date">2026-12-21</span>
+<h3>免费服务器，别乱开！</h3>
+<p>Oracle、Google Cloud、Altare、AWS 都试了一圈。结论：免费服务器能用，但别当主力。</p>
+</div>
+</a>
+<a class="post" href="posts/ai-images-adobe-stock.html">
+<img src="posts/images/fail-bamboo.jpg" alt="Adobe Stock">
+<div>
+<span class="date">2026-12-21</span>
+<h3>AI 图片投 Adobe Stock，被拒 20 张后，我终于过审了 3 张</h3>
+<p>从连续被拒到终于过审：选图、尺寸、水印和审核经验，一次说清。</p>
+</div>
+</a>
+</section>
+<section>
+<h2>关于我</h2>
+<p class="about">你好，我是 Ripper Jack。这里分享我的文章、想法和日常记录，主要是折腾免费云服务、AI 工具和各种副业实验的真实过程——成功的不藏，踩坑的也不删。</p>
+</section>
 </main>
 <footer><p>&copy; 2026 Ripper Jack</p></footer>
 </body>
