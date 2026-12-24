@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Oracle 免费服务器，ARM 抢不到就别等了 - Ripper Jack 的博客</title><link rel="icon" type="image/png" sizes="256x256" href="../favicon.png?v=3"><link rel="shortcut icon" href="../favicon.ico?v=3"><link rel="icon" type="image/svg+xml" href="../favicon.svg?v=3"><meta name="description" content="Oracle Always Free 永久免费、10TB 流量，但 ARM 经常没容量、免费额度已减半。我的注册经过和先开 AMD 小机器的实际选择。"><style>body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:720px;margin:0 auto;padding:2rem 1.25rem;line-height:1.85;color:#222}h1{font-size:1.9rem;line-height:1.35}h2{font-size:1.3rem;margin-top:2.2rem}a{color:#0969da}.date{color:#666}img{width:100%;height:auto;border-radius:12px;margin:1rem 0}figure{margin:0}figcaption{color:#666;font-size:.9rem;text-align:center}footer{margin-top:3rem;padding-top:1rem;border-top:1px solid #ddd;color:#666;font-size:.9rem}code{background:#f3f3f3;padding:.1rem .3rem;border-radius:4px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:.5rem;text-align:left}</style></head><body><p><a href="../index.html">← 回首页</a></p><h1>Oracle 免费服务器，ARM 抢不到就别等了</h1><p class="date">2026-12-24</p>
+<p>都说 Oracle 免费服务器香：<strong>永久免费、每月 10TB 出站流量</strong>。但真去开的时候，ARM 大机器十有八九没容量。我等过，最后开的是 AMD 小机器，先跑起来了。这篇把我的注册经过、免费清单的变化、和为什么不等 ARM 一次说清。</p>
+<figure><img src="images/oracle-hero.jpg" alt="海岸灯塔"><figcaption>先跑起来，比等着强</figcaption></figure>
+<h2>1. 免费有什么：ARM 已经减半</h2>
+<p>Always Free 是永久免费，不是试用，但只限注册时选的主区域（home region），选定后改不了。</p>
+<table><tr><th>资源</th><th>免费额度</th></tr>
+<tr><td>AMD 小机器</td><td>最多 2 台，每台 1GB 内存（VM.Standard.E2.1.Micro）</td></tr>
+<tr><td>ARM 大机器</td><td>合计 2 核 12GB</td></tr>
+<tr><td>块存储</td><td>合计 200GB</td></tr>
+<tr><td>出站流量</td><td>10TB/月</td></tr></table>
+<p>注意 ARM 这一项：<strong>2026 年 6 月已经从 4 核 24GB 减半到 2 核 12GB</strong>，网上大量旧教程写的还是 4 核 24G，已经过时。照旧教程开 4 核，超出的部分可能收费或被关机。</p>
+<h2>2. 我的注册经过</h2>
+<p>我 2026 年 11 月 24 日注册，审核一次过没卡，主区域选了东京。很多人卡在绑卡审核这一步过不了，换卡换邮箱反复试也没用，还容易被风控——这一步过不了，后面都免谈。</p>
+<p>注册过了，真正的卡点是 ARM 容量。24、25、27 日连抢三天，每次创建都报 Out of host capacity。免费 ARM 池子就那么大，热门区域基本没容量，反复点没用，换区域也不行，因为免费只限主区域。</p>
+<h2>3. 我的选择：先开 AMD 小机器</h2>
+<p>最后我暂停抢 ARM，先开了 AMD 小机器，把后端服务跑起来，现在还在上面跑。1GB 内存紧巴巴的，但自己用还行：跑小服务、挂小项目、做后端都够用，别指望它干重活。</p>
+<p>算笔时间账：等 ARM 的时间，够 AMD 跑三个月了。服务先上线，ARM 有空刷一下，抢到再迁移，什么都不耽误。</p>
+<h2>4. 怎么开</h2>
+<p>打开 oracle.com/cloud/free 注册，绑银行卡验证身份，主区域认真选——选离你近、容量相对宽松的，选定改不了。进控制台 Compute 创建实例，规格选 AMD Micro，系统选 Ubuntu，<strong>保存好 SSH 私钥</strong>，丢了就连不上了。等状态变成 Running，用 <code>ssh -i 私钥 ubuntu@公网IP</code> 登录。服务端口记得在安全组（Security List）里放行，这是新手最容易漏的一步。</p>
+<h2>5. 避坑</h2>
+<p>闲置太久的免费实例可能被回收，别开完就不管。超免费额度会收费，升级 PAYG 之后更要盯账单。重要数据自己备份，免费机器别放唯一数据。</p>
+<h2>结论</h2>
+<p>Oracle 免费档依然是几家里最慷慨的：永久免费加 10TB 流量。但别把时间耗在抢 ARM 上。审核过了就先开 AMD 跑起来，ARM 抢到是惊喜，抢不到也不影响用。</p>
+<footer><p>&copy; 2026 Ripper Jack</p></footer></body></html>
